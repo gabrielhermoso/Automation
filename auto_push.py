@@ -4,11 +4,41 @@ def run_git(command):
     result = subprocess.run(command)
     return result.returncode == 0
 
+def build_message():
 
-message = input("Commit message: ").strip()
+    statusResult = subprocess.run(
+        ["git", "status", "--short" ],
+        capture_output=True,
+        text=True
+        )
 
-if not message:
-    message = "Update"
+    results = statusResult.stdout.splitlines()
+
+    clean = []
+    for result in results:
+        clean.append(result[3:])
+
+
+
+    if len(clean) == 0:
+        return None
+        
+
+    word = "file: " if len(clean) == 1 else "files: "
+    message = "Update " + str(len(clean)) + " " + word + ", ".join(clean)
+    return message
+
+message = build_message()
+
+if message is None:
+    print("Nothing to commit")
+    exit()
+
+print(message)
+
+custom = input("Commit Message (Enter to use auto): ")
+if custom:
+    message = custom
 
 if (run_git(["git", "add", "."])):
     
