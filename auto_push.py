@@ -44,11 +44,14 @@ if (run_git(["git", "add", "."])):
     
     if(run_git(["git", "commit", "-m", message])):
 
-        if(run_git(["git", "push"])):
-            print("Done!")
-        else:
-            print("Failed to push")
+        if(run_git(["git", "pull", "--rebase"])):
 
+            if(run_git(["git", "push"])):
+                print("Done!")
+            else:
+                print("Failed to push")
+        else:
+            print("Failed to rebase")
     else:
         print("Commit failed not pushing")
 
