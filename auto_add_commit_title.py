@@ -17,6 +17,6 @@ if len(clean) == 0:
     print("Nothing to commit")
 else:
     word = "file: " if len(clean) == 1 else "files: "
-    message = "Update " + str(len(clean)) " "+ word + ", ".join(clean)
+    message = "Update " + str(len(clean)) + " " + word + ", ".join(clean)
     print(message)
 #python3 auto_add_commit_title.py
